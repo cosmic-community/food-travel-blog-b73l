@@ -3,12 +3,12 @@ export interface CosmicMediaItem {
   imgix_url: string;
 }
 
-export interface CosmicObject {
+export interface CosmicObject<M = Record<string, unknown>> {
   id: string;
   slug: string;
   title: string;
   content?: string;
-  metadata: Record<string, unknown>;
+  metadata: M;
   type: string;
   created_at: string;
   modified_at: string;
@@ -19,7 +19,7 @@ export interface CategoryMetadata {
   cover_image?: CosmicMediaItem;
 }
 
-export interface Category extends CosmicObject {
+export interface Category extends CosmicObject<CategoryMetadata> {
   type: 'categories';
   metadata: CategoryMetadata;
 }
@@ -30,7 +30,7 @@ export interface AuthorMetadata {
   location?: string;
 }
 
-export interface Author extends CosmicObject {
+export interface Author extends CosmicObject<AuthorMetadata> {
   type: 'authors';
   metadata: AuthorMetadata;
 }
@@ -43,7 +43,7 @@ export interface PostMetadata {
   category?: Category;
 }
 
-export interface Post extends CosmicObject {
+export interface Post extends CosmicObject<PostMetadata> {
   type: 'posts';
   metadata: PostMetadata;
 }
