@@ -17,6 +17,7 @@ export interface CosmicObject<M = Record<string, unknown>> {
 export interface CategoryMetadata {
   description?: string;
   cover_image?: CosmicMediaItem;
+  [key: string]: unknown;
 }
 
 export interface Category extends CosmicObject<CategoryMetadata> {
@@ -28,6 +29,7 @@ export interface AuthorMetadata {
   bio?: string;
   photo?: CosmicMediaItem;
   location?: string;
+  [key: string]: unknown;
 }
 
 export interface Author extends CosmicObject<AuthorMetadata> {
@@ -41,6 +43,7 @@ export interface PostMetadata {
   featured_image?: CosmicMediaItem;
   author?: Author;
   category?: Category;
+  [key: string]: unknown;
 }
 
 export interface Post extends CosmicObject<PostMetadata> {
